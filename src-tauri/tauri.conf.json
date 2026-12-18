@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Chroma",
+  "version": "1.0.0",
+  "identifier": "gg.fission.examples.chroma.tauri",
+  "build": {
+    "beforeDevCommand": {
+      "script": "npm run build",
+      "wait": true
+    },
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Chroma · Fission for Tauri",
+        "width": 928,
+        "height": 730,
+        "minWidth": 424,
+        "minHeight": 562
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "icons/icon.png",
+      "icons/icon.ico"
+    ]
+  }
+}

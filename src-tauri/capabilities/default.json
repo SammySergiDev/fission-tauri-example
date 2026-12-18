@@ -1,0 +1,12 @@
+{
+  "identifier": "main-window",
+  "description": "Only Chroma's local window can record events and update consent.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "fission:allow-track",
+    "fission:allow-set-consent",
+    "fission:allow-session-id"
+  ]
+}
