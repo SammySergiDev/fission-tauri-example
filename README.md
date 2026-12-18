@@ -102,3 +102,5 @@ capture stays off and the app never calls `identify`.
 [Tauri quickstart](https://docs.fission.gg/quickstart/tauri) ·
 [Electron version](https://github.com/SammySergiDev/fission-electron-example) ·
 [MIT license](LICENSE)
+
+Distributed by A.C.N. 699 749 570 PTY LTD.
