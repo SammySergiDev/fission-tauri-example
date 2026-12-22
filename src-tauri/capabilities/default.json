@@ -6,7 +6,6 @@
   ],
   "permissions": [
     "fission:allow-track",
-    "fission:allow-set-consent",
-    "fission:allow-session-id"
+    "fission:allow-set-consent"
   ]
 }

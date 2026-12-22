@@ -114,8 +114,8 @@ identifies the synthetic event. Use the UUID from `palette.saved` for Chroma.
 sdk().track('palette.saved', { runtime: 'tauri', colors: 5 })
 ```
 
-- [Rust entry point](src-tauri/src/main.rs) copies the SDK key in at compile time and registers the plugin only with that key and the development flag. Rust owns consent, the queue and the session.
-- [Window permissions](src-tauri/capabilities/default.json) grant the three plugin calls used by the [webview adapter](src/analytics.ts).
+- [Rust entry point](src-tauri/src/main.rs) copies the SDK key in at compile time and registers the plugin only with that key and the development flag. Rust owns consent, the queue and the session. The webview adapter reports a choice as saved only when `saveConsent` returns `true`, and otherwise asks for a retry.
+- [Window permissions](src-tauri/capabilities/default.json) grant the two plugin calls used by the [webview adapter](src/analytics.ts).
 - [Save handler](src/main.ts) tracks after [local storage](src/palettes.ts)
   succeeds. Replace this step with a real success in your app.
 
