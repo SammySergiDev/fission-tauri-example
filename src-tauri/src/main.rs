@@ -16,17 +16,21 @@ fn analytics_mode(app: AppHandle) -> &'static str {
 fn main() {
     let mut builder = tauri::Builder::default();
     if std::env::var("FISSION_SEND_DEV").as_deref() == Ok("1") {
-        if let Ok(key) = std::env::var("FISSION_API_KEY") {
-            let key = key.trim();
-            if !key.is_empty() {
-                builder = builder.plugin(
-                    tauri_plugin_fission::Builder::new(key)
-                        .require_consent()
-                        .track_focus(false)
-                        .capture_crashes(false)
-                        .build(),
-                );
-            }
+        // Rust copies the key in when it compiles. Changing it triggers a rebuild.
+        if let Some(key) = option_env!("FISSION_API_KEY")
+            .map(str::trim)
+            .filter(|key| !key.is_empty())
+        {
+            builder = builder.plugin(
+                tauri_plugin_fission::Builder::new(key)
+                    .require_consent()
+                    .track_focus(false)
+                    .build(),
+            );
+        } else if cfg!(debug_assertions) {
+            eprintln!(
+                "Fission is off. Set FISSION_API_KEY in this terminal and start the app again."
+            );
         }
     }
 

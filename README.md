@@ -8,8 +8,8 @@ Build a collection of color palettes and inspect one successful action in
 ## Run locally
 
 Use Node.js 22.12 or newer and npm. Install [Tauri’s prerequisites](https://v2.tauri.app/start/prerequisites/) for your OS and current stable Rust (1.92 or newer). The first run downloads and builds the Rust dependencies.
-The lockfiles pin [`@fissiongg/sdk` 0.3.2](https://www.npmjs.com/package/@fissiongg/sdk/v/0.3.2)
-and [`tauri-plugin-fission` 0.1.2](https://crates.io/crates/tauri-plugin-fission/0.1.2).
+The lockfiles pin [`@fissiongg/sdk` 0.4.0](https://www.npmjs.com/package/@fissiongg/sdk/v/0.4.0)
+and [`tauri-plugin-fission` 0.2.0](https://crates.io/crates/tauri-plugin-fission/0.2.0).
 
 Start in a terminal with `FISSION_SEND_DEV` unset.
 
@@ -43,12 +43,36 @@ Once dependencies are installed, these checks send no analytics.
 [separate development app](https://docs.fission.gg/quickstart/#before-you-start)
 and a fresh desktop profile. Chroma remembers consent on that profile.
 
-1. Close Chroma. Supply the development app’s SDK key as `FISSION_API_KEY`
-   through your local environment. Keep keys out of source files, shell
-   history, screenshots and prompts. Never give the app a read token.
-2. Run `FISSION_SEND_DEV=1 npm start`. In PowerShell, set
-   `$env:FISSION_SEND_DEV = '1'` before `npm start`. On a fresh profile,
-   **Analytics off** means the app is waiting for consent.
+1. Close Chroma. In the terminal you’ll start it from, set the development
+   app’s SDK key and the flag that allows sending. Copy the key from
+   **Developers → SDK & Keys**. Keep it out of source files, screenshots and
+   prompts. Never give the app a read token.
+
+   **macOS or Linux**
+
+   ```sh
+   export FISSION_API_KEY="your SDK key"
+   export FISSION_SEND_DEV=1
+   ```
+
+   **Windows PowerShell**
+
+   ```powershell
+   $env:FISSION_API_KEY = "your SDK key"
+   $env:FISSION_SEND_DEV = "1"
+   ```
+
+   **Windows Command Prompt**
+
+   ```bat
+   set "FISSION_API_KEY=your SDK key"
+   set "FISSION_SEND_DEV=1"
+   ```
+
+2. Run `npm start` in that terminal. Rust copies the key into the app when it
+   **compiles**, so a new key triggers a rebuild. On a fresh profile,
+   **Analytics off** means the app is waiting for consent. If the terminal says
+   the key is missing or was rejected, set it again and restart.
 3. Open [Events](https://app.fission.gg/app/events) for that app and select
    **Live**. In Chroma, check **Share saves**, then save a new palette.
 4. Wait for the batch. In event history, open `palette.saved` and check
@@ -90,14 +114,19 @@ identifies the synthetic event. Use the UUID from `palette.saved` for Chroma.
 sdk().track('palette.saved', { runtime: 'tauri', colors: 5 })
 ```
 
-- [Rust entry point](src-tauri/src/main.rs) registers the plugin only with the development flag and SDK key. Rust owns consent, the queue and the session.
+- [Rust entry point](src-tauri/src/main.rs) copies the SDK key in at compile time and registers the plugin only with that key and the development flag. Rust owns consent, the queue and the session.
 - [Window permissions](src-tauri/capabilities/default.json) grant the three plugin calls used by the [webview adapter](src/analytics.ts).
 - [Save handler](src/main.ts) tracks after [local storage](src/palettes.ts)
   succeeds. Replace this step with a real success in your app.
 
 Fission also manages sessions, an installation ID, version and device metadata.
-Chroma never sends palette names, hex codes or clipboard contents. Crash
-capture stays off and the app never calls `identify`.
+Once you opt in, it also counts fatal Rust panics, without the message or a
+stack trace. Add `.capture_crashes(false)` in Rust to turn that off. Chroma never
+sends palette names, hex codes or clipboard contents and never calls `identify`.
+
+`FISSION_SEND_DEV` is for this example only. To ship your own app, set
+`FISSION_API_KEY` wherever `tauri build` runs and drop the flag. Anyone can
+extract a key from a desktop app, so use only an SDK key.
 
 [Tauri quickstart](https://docs.fission.gg/quickstart/tauri) ·
 [Electron version](https://github.com/SammySergiDev/fission-electron-example) ·
