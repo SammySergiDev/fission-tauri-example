@@ -129,10 +129,19 @@ Once you opt in, it also counts fatal Rust panics, without the message or a
 stack trace. Add `.capture_crashes(false)` in Rust to turn that off. Chroma never
 sends palette names, hex codes or clipboard contents and never calls `identify`.
 
-`FISSION_SEND_DEV` is for this example only. To ship your own app, set
-`FISSION_API_KEY` wherever `tauri build` runs and drop the flag. Those builds
-report to Production, even with `--debug`. Anyone can
-extract a key from a desktop app, so use only an SDK key.
+### Before you ship your own app
+
+`FISSION_SEND_DEV` is for this example only. Unsetting it isn’t enough: the
+app then skips the plugin and stays in **Local preview**.
+
+1. In [`main.rs`](src-tauri/src/main.rs), remove the
+   `if std::env::var("FISSION_SEND_DEV")` check around the plugin. Keep the key
+   check inside it, so a build without a key leaves analytics off.
+2. Keep `.require_consent()`. Nothing is sent until someone opts in.
+3. Set `FISSION_API_KEY` wherever `tauri build` runs. Those builds report to
+   Production, even with `--debug`.
+
+Anyone can extract a key from a desktop app, so use only an SDK key.
 
 [Tauri quickstart](https://docs.fission.gg/quickstart/tauri) ·
 [Electron version](https://github.com/SammySergiDev/fission-electron-example) ·
