@@ -11,12 +11,13 @@ export const analytics: Analytics = {
   mode,
   allow: async (enabled) => {
     if (await mode() === 'preview') return 'preview'
-    sdk().setConsent({ analytics: enabled ? 'granted' : 'denied' })
-    // Calls are ordered. Wait for the consent change before reading back the Rust state.
-    await sdk().sessionId()
-    const updated = await mode()
-    if (updated !== (enabled ? 'on' : 'off')) throw new Error('Consent could not be saved.')
-    return updated
+    // A failed save stops collection now, but an older choice may still be on disk.
+    // Send the full choice so a retry replaces it, and never report it as saved.
+    const saved = await sdk().saveConsent({
+      analytics: enabled ? 'granted' : 'denied', identify: 'denied', diagnostics: 'denied',
+    })
+    if (!saved) throw new Error('Consent could not be saved.')
+    return mode()
   },
   saved: async () => {
     const current = await mode()
