@@ -8,7 +8,7 @@ Build a collection of color palettes and inspect one successful action in
 ## Run locally
 
 Use Node.js 22.12 or newer and npm. Install [Tauri’s prerequisites](https://v2.tauri.app/start/prerequisites/) for your OS and current stable Rust (1.92 or newer). The first run downloads and builds the Rust dependencies.
-The lockfiles pin [`@fissiongg/sdk` 0.5.0](https://www.npmjs.com/package/@fissiongg/sdk/v/0.5.0)
+The lockfiles pin [`@fissiongg/sdk` 0.5.1](https://www.npmjs.com/package/@fissiongg/sdk/v/0.5.1)
 and [`tauri-plugin-fission` 0.3.0](https://crates.io/crates/tauri-plugin-fission/0.3.0).
 
 Start in a terminal with `FISSION_SEND_DEV` unset.
