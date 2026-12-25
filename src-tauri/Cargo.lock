@@ -2992,9 +2992,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-plugin-fission"
-version = "0.3.0"
+version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9f13d8281f95d717ad2b2964f5496d62a81696cc82c4c2c92ffc2b90f65863c6"
+checksum = "52c922e506daf546cc086625f4144947586e76484b9c6de42d9c37fe8a9128c9"
 dependencies = [
  "libc",
  "log",
