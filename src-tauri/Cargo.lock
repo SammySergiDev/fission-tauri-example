@@ -2992,9 +2992,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-plugin-fission"
-version = "0.3.1"
+version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "52c922e506daf546cc086625f4144947586e76484b9c6de42d9c37fe8a9128c9"
+checksum = "d61b1998c5cfb6bced6809d47e98cbbdb17e106e6dceb18c47d7dd2afb561fbc"
 dependencies = [
  "libc",
  "log",
@@ -3005,6 +3005,7 @@ dependencies = [
  "time",
  "ureq",
  "uuid",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
